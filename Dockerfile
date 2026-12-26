@@ -4,7 +4,7 @@ FROM ruby:3.3-alpine
 WORKDIR /srv/jekyll
 
 # Add Jekyll dependencies to Alpine
-RUN apk add --no-cache build-base git
+RUN apk add --no-cache build-base git openssl-dev
 
 RUN addgroup -g 1000 jekyll \
  && adduser -D -u 1000 -G jekyll jekyll \
