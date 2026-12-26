@@ -1,15 +1,19 @@
 # Create a Jekyll container from a Ruby Alpine image
-
-# At a minimum, use Ruby 2.5 or later
-FROM ruby:2.7-alpine3.15
+FROM ruby:3.3-alpine
 
 WORKDIR /srv/jekyll
 
 # Add Jekyll dependencies to Alpine
-RUN apk update
-RUN apk add --no-cache build-base gcc cmake git
+RUN apk add --no-cache build-base git
 
-COPY ./Gemfile* /srv/jekyll
+RUN addgroup -g 1000 jekyll \
+ && adduser -D -u 1000 -G jekyll jekyll \
+ && chown -R jekyll:jekyll /srv/jekyll /usr/local/bundle
 
-# Update the Ruby bundler and install Jekyll
-RUN gem update bundler && bundle install
+COPY --chown=jekyll:jekyll Gemfile Gemfile.lock ./
+
+USER jekyll
+
+# Install the Bundler version the lockfile was created with, then Jekyll
+RUN gem install bundler -v "$(tail -n 1 Gemfile.lock | tr -d ' ')" \
+ && bundle install
