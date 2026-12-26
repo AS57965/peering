@@ -1,5 +1,5 @@
 # Create a Jekyll container from a Ruby Alpine image
-FROM ruby:3.3-alpine
+FROM ruby:4.0-alpine
 
 WORKDIR /srv/jekyll
 
