@@ -1,26 +1,21 @@
-# gh-pages-minima-starter
+# AS57965 peering policy
 
-This is a template and some instructions for running Github Pages with the [`minima` theme][minima]. This repo has what I consider the minimum pieces for a personal blog using [Jekyll][jk] and [Github Pages][gh-site]:
+Source for [as57965.net](https://as57965.net), the peering policy of AS57965, the research network of the ICRC Delegation for Cyberspace in Luxembourg.
 
-* Frontpage that includes your last blog posts: `_pages/frontpage.md`
-* Archive for all your posts: `_pages/archive.md`
-* About page: `_pages/about.md`
-* Minimum 404 page: `_pages/404.md`
-* Minimum metadata in the `_config.yml`
-* Example CSS change inside `assets/main.scss`
-* Custom footer template `_includes/footer.html`
+The site is built with [Jekyll][jk] and the [`minima` theme][minima], and published with [GitHub Pages][gh-site]. The policy itself lives in `_pages/frontpage.md`.
 
-Check out the excellent [`minima` theme][minima] documentation for further details and customization and the [official docs][gh] for more details on how Github Pages work.
+## Local preview
 
-For more details on how to create content, use Github interface, etc. feel free to browse [the website][web] or the source code here.
+```sh
+docker compose up --build
+```
 
-Do you have questions? feel free to [open an issue](https://github.com/jsanz/gh-pages-minima-starter/issues/new/choose) or [contact me](https://jorgesanz.net/contact).
+Then open <http://127.0.0.1:8080/>. Changes are picked up automatically.
 
-Enjoy!!
+## Contact
+
+[peering@as57965.net](mailto:peering@as57965.net)
 
 [gh-site]: https://pages.github.com/
 [jk]: https://jekyllrb.com/
 [minima]: https://github.com/jekyll/minima/tree/2.5-stable
-[gh]: https://help.github.com/en/github/working-with-github-pages
-[gh-settings]: https://help.github.com/en/github/working-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-[web]: https://jsanz.github.io/gh-pages-minima-starter/
